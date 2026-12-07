@@ -1,14 +1,52 @@
 /* Shared vocabulary catalog: source priority, gender counterparts and plural metadata. */
 (function(){
-  const priority=['alkitaab1','mango-msa','madina-book1','dli-basic','madina-book2','alif-baa','alkitaab2','mosa-modules'];
+  const priority=['alkitaab1','mango-msa','madina-book1','madina-book2','alif-baa','alkitaab2','mosa-modules','remaining-a1-a2','dli-basic'];
   const rank=id=>{const n=priority.indexOf(id);return n<0?priority.length:n;};
-  // Use the Madina card's gloss for جَمِيع and migrate the older DLI card.
-  const cardRank=w=>w.id==='madina-book2-11-all'?rank('dli-basic')-0.5:rank(w.collectionId);
   const plain=s=>String(s||'').normalize('NFC').replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06edـ]/g,'').replace(/\s+/g,' ').trim();
   // Keep lexicalized articles: اليوم means today, whereas يوم means a day.
-  const key=s=>plain(s)==='عيد الميلاد'?'عيد الميلاد':plain(s).replace(/[؟?!.,،؛]/g,'').split(' ').map(w=>['اليوم','الليلة','الآن','الأحد','الاثنين','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].includes(w)?w:w.replace(/^ال/,'')).join(' ');
+  const key=s=>plain(s)==='عيد الميلاد'?'عيد الميلاد':plain(s).replace(/ٱ/g,'ا').replace(/[؟?!.,،؛…]/g,'').split(' ').map(w=>['الله','اليوم','الليلة','الآن','الأحد','الاثنين','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].includes(w)?w:w.replace(/^ال(?=.)/,'')).join(' ');
   const variants=s=>String(s||'').split(/\s*[/؛;]\s*/).filter(v=>v&&v!=='—');
   const forms=w=>variants(w.ar);
+  const isDli=w=>w.collectionId==='dli-basic';
+  const isOxford=w=>w.collectionId==='remaining-a1-a2';
+  // DLI sometimes teaches another sense of the same spelling.
+  const differentDliSenses={
+    'dli-c4-2':['madina-book2-323'], // lieutenant general / team
+    'dli-c12-2':['madina-book2-275'], // class / row
+    'dli-c19-1':['c2-5'], // stand-alone preposition / translation from or to
+    'dli-c19-17':['mosa-m5-s4-v1'], // Amman / two paternal uncles
+    'dli-c23-11':['mosa-m36-s2-v13'], // article / frying pans
+    'dli-c23-14':['ak2-c4-23-masdar'], // situation / placing
+    'dli-c30-16':['mango-c19-10'], // introduce / submit
+    'dli-c33-11':['ak2-c10-79'], // transfer / copy
+    'dli-c41-4':['mango-c19-10'], // serve / submit
+    'dli-c41-8':['madina-book1-47'], // café / coffee
+    'dli-c51-10':['ak2-c10-79-masdar'], // transportation / copying
+    'dli-c52-20':['mango-c18-32'], // vote / sound
+    'dli-c52-21':['mango-c18-32-plural'], // votes / sounds
+    'dli-c54-7':['ak-c12-37'], // report / deciding
+    'dli-c56-13':['c3-18'], // about what / paternal uncle
+    'dli-c59-23':['madina-book2-129'], // duties / homework
+    'dli-c64-4':['mango-c7-1-form-2'], // independence / boarding
+    'dli-c65-11':['c4-11'], // colleague / classmate
+    'dli-c90-12':['mosa-m33-s8-v9'], // school subject / ingredient
+    'dli-c90-13':['mosa-m33-s8-v10'], // school subjects / ingredients
+    'dli-c93-17':['ak2-c10-36-masdar'], // goal / aiming
+    'dli-c93-37':['ak-c12-11'], // most knowledgeable / I know
+    'dli-c99-71':['mosa-m33-s4-v3'], // address a topic / eat
+  };
+  const feminineHeadwords=new Set('أخت أذن أرض أفعى أم أتان إبط إصبع بئر بنت جهنم دار دنيا دلو دعوى ذراع ذكرى رحم ريح روح ساق سكين سماء سن شمس صحراء ضبع عصا عقرب عنكبوت عروس عين فتوى فخذ قدم قدر قوس كبد كتف كف كأس نار نفس يد يمين نعل حرب حلوى شكوى خمر'.split(' '));
+  const feminineHomographs={أم:/mother|mom|mum/i,رجل:/leg|foot/i,عين:/eye|spring/i,سن:/tooth|teeth|age/i,قدر:/pot|cauldron/i,نفس:/self|soul|person/i,عروس:/bride/i,إصبع:/finger|toe/i};
+  function feminineWithoutTaMarbuta(w){
+    if(w.singularId||/plural|dual/i.test(w.pos||''))return false;
+    const head=plain(w.ar).split(/\s+/)[0].replace(/^ال(?=.)/,'');
+    if(!head||head.endsWith('ة'))return false;
+    if(/pronoun|determiner|verb|preposition|conjunction|particle|adverb|suffix/i.test(w.pos||''))return false;
+    if(/\((?:f|feminine(?: singular)?)\)\s*$/i.test(w.en||''))return true;
+    if(/adjective/i.test(w.pos||''))return false;
+    const sense=feminineHomographs[head];
+    return sense?sense.test(w.en||''):feminineHeadwords.has(head);
+  }
   const noun=w=>!/verb|pronoun|preposition|conjunction|suffix/i.test(w.pos||'')&&!/^I\s/i.test(w.en||'');
   function vocalization(s,ignoreCase){
     let a=String(s).normalize('NFC').replace(/ـ/g,'').split(/\s+/).map(token=>{
@@ -22,7 +60,7 @@
     return out;
   }
   function compatible(a,b,wa,wb){
-    if(key(a)!==key(b))return false;
+    if(key(a)!==key(b)||/^ـ/.test(a)!==/^ـ/.test(b))return false;
     const meaning=w=>String(w.en||'').toLowerCase().replace(/^(?:the|a|an) /,'').replace(/[.,!?]/g,'').trim();
     if(noun(wa)&&noun(wb)&&meaning(wa)===meaning(wb))return true;
     const x=vocalization(a,noun(wa)&&noun(wb)),y=vocalization(b,noun(wa)&&noun(wb));
@@ -101,19 +139,26 @@
         if(!base.mp||base.mp==='—')base.mp=w.ar;
       }
     }
-    const ordered=cards.map((w,i)=>({w,i})).sort((a,b)=>cardRank(a.w)-cardRank(b.w)||a.i-b.i).map(v=>v.w);
+    const ordered=cards.map((w,i)=>({w,i})).sort((a,b)=>rank(a.w.collectionId)-rank(b.w.collectionId)||a.i-b.i).map(v=>v.w);
     const aliases={},femaleIds=new Set();
-    for(const w of ordered){const base=femaleBase(w,ordered);if(base){aliases[w.id]=base.id;femaleIds.add(w.id);if(!base.f||base.f==='—')base.f=w.ar;}}
+    for(const w of ordered){const base=isOxford(w)?null:femaleBase(w,ordered);if(base){aliases[w.id]=base.id;femaleIds.add(w.id);if(!base.f||base.f==='—')base.f=w.ar;}}
     // Remove standalone gender duplicates from lessons as well, while retaining
     // the feminine form on the masculine card. Lesson sentences stay untouched.
     for(const c of [...collections,...lessons])if(c.vocab)c.vocab=c.vocab.filter(w=>!femaleIds.has(w.id));
-    const catalog=[],index=new Map();
+    const catalog=[],index=new Map(),crossCollectionDli=new Set();
     for(const w of ordered){
       if(femaleIds.has(w.id))continue;
-      const readings=forms(w),matches=readings.flatMap(ar=>(index.get(key(ar))||[]).filter(v=>compatible(ar,v.ar,w,v.word)));
-      const retained=readings.every(ar=>matches.some(v=>compatible(ar,v.ar,w,v.word)))?matches[0]?.word:null;
+      // Keep the Oxford English prompts even when two prompts use the same Arabic.
+      // Index their Arabic readings so the DLI chapters can still drop duplicates.
+      const readings=forms(w);
+      const matches=readings.map(ar=>isOxford(w)?[]:(index.get(key(ar))||[]).filter(v=>
+        !differentDliSenses[w.id]?.includes(v.word.id)&&compatible(ar,v.ar,w,v.word)));
+      const retained=matches[0]?.find(candidate=>matches.every(
+        choices=>choices.some(v=>!isDli(w)||v.word===candidate.word)
+      ))?.word;
       if(retained){
         aliases[w.id]=retained.id;
+        if(isDli(w)&&!isDli(retained))crossCollectionDli.add(w.id);
         retained.duplicateSources??=[{id:retained.id,collectionId:retained.collectionId}];
         retained.duplicateSources.push({id:w.id,collectionId:w.collectionId});
         if(w.grammarNote&&!retained.grammarNote?.includes(w.grammarNote))retained.grammarNote=(retained.grammarNote||'')+w.grammarNote;
@@ -126,7 +171,8 @@
     const resolve=id=>{const seen=new Set();while(aliases[id]&&!seen.has(id)){seen.add(id);id=aliases[id];}return id;};
     for(const id of Object.keys(aliases))aliases[id]=resolve(id);
     for(const w of cards)if(w.singularId)w.singularId=resolve(w.singularId);
+    for(const c of lessons)if(c.vocab)c.vocab=c.vocab.filter(w=>!crossCollectionDli.has(w.id));
     return {vocab:catalog,aliases,removedFeminine:[...femaleIds],sourcePriority:priority,originalCount:cards.length};
   }
-  window.MOSA_VOCABULARY_NORMALIZATION={normalize,key,compatible,rank};
+  window.MOSA_VOCABULARY_NORMALIZATION={normalize,key,compatible,rank,feminineWithoutTaMarbuta};
 })();

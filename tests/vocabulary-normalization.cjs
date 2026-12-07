@@ -9,12 +9,12 @@ function load(saved={},normalize=true){
   const el=()=>({style:{},classList:{add(){},remove(){},contains(){return false}},addEventListener(){},querySelector:()=>el(),querySelectorAll:()=>[],appendChild(){},setAttribute(){},innerHTML:''});
   const values=new Map(Object.entries(saved)),storage={getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
   const win={addEventListener(){}},doc={querySelector:()=>el(),querySelectorAll:()=>[],addEventListener(){},createElement:()=>el()};
-  return new Function('window','document','localStorage','navigator','with(window){'+scripts+'\n;return {vocab:ALL_V,collections:COLLECTIONS,normalization:typeof NORMALIZED_VOCABULARY==="undefined"?null:NORMALIZED_VOCABULARY,state,go,app,toggleVocabView,filteredVocabulary,isSupplementalBrokenPlural,utility:window.MOSA_VOCABULARY_NORMALIZATION,values:localStorage.getItem("msa-vocab-id"),ratings:JSON.parse(localStorage.getItem("msa-ratings")),broken:brokenPluralEntries()};}')(win,doc,storage,{});
+  return new Function('window','document','localStorage','navigator','with(window){'+scripts+'\n;return {vocab:ALL_V,collections:COLLECTIONS,normalization:typeof NORMALIZED_VOCABULARY==="undefined"?null:NORMALIZED_VOCABULARY,state,go,app,sheet,openFilterSheet,vocabCard,vocabularyEnglish,toggleVocabView,filteredVocabulary,isSupplementalBrokenPlural,utility:window.MOSA_VOCABULARY_NORMALIZATION,values:localStorage.getItem("msa-vocab-id"),ratings:JSON.parse(localStorage.getItem("msa-ratings")),broken:brokenPluralEntries()};}')(win,doc,storage,{});
 }
 const d=load(),byId=new Map(d.vocab.map(w=>[w.id,w])),aliases=d.normalization.aliases;
 assert.equal(new Set(d.vocab.map(w=>w.id)).size,d.vocab.length);
 for(const [id,target] of Object.entries(aliases)){assert(!byId.has(id),id+' remains');assert(byId.has(target),target+' missing');}
-assert.deepEqual(d.normalization.sourcePriority.slice(0,7),['alkitaab1','mango-msa','madina-book1','dli-basic','madina-book2','alif-baa','alkitaab2']);
+assert.deepEqual(d.normalization.sourcePriority,['alkitaab1','mango-msa','madina-book1','madina-book2','alif-baa','alkitaab2','mosa-modules','remaining-a1-a2','dli-basic']);
 const hotels=d.vocab.filter(w=>d.utility.key(w.ar)==='فندق');
 assert.equal(hotels.length,1);assert.equal(hotels[0].collectionId,'alkitaab1');
 for(const source of ['mango-msa','madina-book1']){
@@ -35,7 +35,7 @@ assert.equal(migrated.values,'ak-c11-22');assert.equal(migrated.ratings['ak-c11-
 const card=(id,collectionId,ar,en,pos='Noun')=>({id,collectionId,ar,en,pos,f:'—',mp:'—',fp:'—'});
 function fixture(words){return d.utility.normalize([...new Set(words.map(w=>w.collectionId))].map(id=>({id,vocab:words.filter(w=>w.collectionId===id),chapters:{}})));}
 // Independent fixtures ensure priority is not accidentally inherited from input order.
-for(const later of d.normalization.sourcePriority.slice(1,7)){
+for(const later of d.normalization.sourcePriority.slice(1).filter(id=>id!=='remaining-a1-a2')){
  const out=fixture([card('later',later,'الْفُنْدُق','hotel'),card('first','alkitaab1','فُنْدُق','hotel')]);assert.equal(out.vocab.length,1);assert.equal(out.vocab[0].id,'first');
 }
 assert.equal(fixture([card('science','alkitaab1','عِلْم','science'),card('flag','mango-msa','عَلَم','flag')]).vocab.length,2);
@@ -58,6 +58,36 @@ for(const [male,female,mar,far] of [
 for(const [male,female,mar,far] of [
  ['student','female student','طَالِب','طَالِبَة'],['doctor','female doctor','طَبِيب','طَبِيبَة'],['teacher','female teacher','مُعَلِّم','مُعَلِّمَة'],['male paternal cousin','female paternal cousin','اِبْن عَمّ','اِبْنَة عَمّ']
 ]){const m=card('m','alkitaab1',mar,male);m.f=far;const result=fixture([m,card('f','mango-msa',far,female)]);assert.equal(result.vocab.length,1,female+' should collapse');assert.equal(result.vocab[0].f,far);}
+// Compare cross-collection DLI duplicates in lessons and in the catalog.
+const duplicateOxford=fixture([card('dli','dli-basic','قَارِب','boat'),card('oxford','remaining-a1-a2','قَارِب','boat')]);
+assert.deepEqual(duplicateOxford.aliases,{dli:'oxford'});
+assert.equal(duplicateOxford.vocab[0].id,'oxford');
+const suffixAndPronoun=fixture([card('they','dli-basic','هُنَّ','they','Pronoun'),card('their','remaining-a1-a2','ـهُنَّ','their','Determiner')]);
+assert.equal(suffixAndPronoun.vocab.length,2);
+const dli=d.collections.find(c=>c.id==='dli-basic');
+for(const word of Object.values(dli.chapters).flatMap(c=>c.vocab)){
+  const target=byId.get(aliases[word.id]);
+  assert(!target||target.collectionId==='dli-basic',word.id+' remained in the DLI lessons');
+}
+for(const id of ['dli-c4-2','dli-c19-17','dli-c54-7'])assert(byId.has(id),id+' distinct reading should remain');
+assert.match(d.vocabCard(byId.get('madina-book1-207')),/pot <span class="feminine-marker"[^>]*>\(F\)<\/span>/);
+assert.match(d.vocabularyEnglish(card('leg','madina-book1','رِجْل','leg')),/\(F\)/);
+assert.equal(d.vocabularyEnglish(card('man','madina-book1','رَجُل','man')),'man');
+assert.equal(d.vocabularyEnglish(card('woman','madina-book1','اِمْرَأَة','woman')),'woman');
+assert.equal(d.vocabularyEnglish(card('you','dli-basic','أَنْتِ','you (feminine singular)','Pronoun')),'you (feminine singular)');
+
+d.state.filters.collections=new Set(['remaining-a1-a2']);
+d.openFilterSheet();
+assert.match(d.sheet.innerHTML,/Remaining A1\/A2/);
+assert.match(d.sheet.innerHTML,/>A1<\/button>/);
+assert.match(d.sheet.innerHTML,/>A2<\/button>/);
+for(const chapter of [1,2]){
+  d.state.filters.chapters=new Set(['remaining-a1-a2:'+chapter]);
+  const deck=d.filteredVocabulary();
+  assert(deck.length>200);
+  assert(deck.every(w=>w.collectionId==='remaining-a1-a2'&&w.chapter===chapter&&w.en&&w.ar&&w.tr&&w.pos));
+}
+
 // Exercise the Vocabulary tab itself, including its shared header and badge.
 const navigation=load({'mosa-vocab-filters':JSON.stringify({strengths:['Medium']})});
 navigation.state.hide.audio=true;
