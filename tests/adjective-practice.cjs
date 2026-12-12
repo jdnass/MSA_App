@@ -17,9 +17,16 @@ assert.equal(d.comparatives.length,44);
 for(const [base,comparison] of [['طَوِيل','أَطْوَل'],['سَمِين','أَسْمَن'],['كَبِير','أَكْبَر'],['مُزْدَحِم','أَكْثَر اِزْدِحَامًا']])assert(d.comparatives.some(v=>u.key(v.base.ar)===u.key(base)&&v.comparative.ar===comparison));
 for(const [singular,plural] of d.pairs){
  const matching=d.vocab.filter(w=>u.key(w.ar)===u.key(plural)&&/broken plural/i.test(w.pos||''));
- assert.equal(matching.length,1,'Expected one plural card for '+plural);
- assert(/adjective/i.test(matching[0].pos),plural+' must be tagged as an adjective');
- assert.equal(u.key(byId.get(matching[0].singularId).ar),u.key(singular));
+ if(u.key(plural)==='جياع'){
+  // Madina Book 2 has a separate user recording for each gender prompt.
+  assert.deepEqual(matching.map(w=>w.id).sort(),['madina-book2-134','madina-book2-136']);
+ }else{
+  assert.equal(matching.length,1,'Expected one plural card for '+plural);
+ }
+ for(const word of matching){
+  assert(/adjective/i.test(word.pos),plural+' must be tagged as an adjective');
+  assert.equal(u.key(byId.get(word.singularId).ar),u.key(singular));
+ }
  assert(d.broken.some(v=>u.key(v.singular.ar)===u.key(singular)&&u.key(v.plural.ar)===u.key(plural)),plural+' absent from practice');
 }
 for(const w of d.vocab.filter(w=>w.supplementalAdjectivePlural)){

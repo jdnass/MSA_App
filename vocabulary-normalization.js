@@ -93,7 +93,7 @@
     if(['عربي','إنجليزي','تركي'].includes(stem)&&!labelled)return null;
     return cards.find(m=>key(m.ar)===stem&&noun(m)&&!/^plural of/i.test(m.en||'')&&compatible(w.ar.replace(/ة[\u064b-\u065f]*(?=\s|$)/,''),m.ar,w,m));
   }
-  function normalize(collections){
+  function normalize(collections,keepCardIds=new Set()){
     const cards=[],seenIds=new Set(),lessons=[];
     function chapter(c){lessons.push(c);for(const w of c.vocab||[])add(w);for(const sub of Object.values(c.subchapters||{}))chapter(sub);}
     function add(w){if(w.id&&!seenIds.has(w.id)){seenIds.add(w.id);cards.push(w);}}
@@ -141,17 +141,17 @@
     }
     const ordered=cards.map((w,i)=>({w,i})).sort((a,b)=>rank(a.w.collectionId)-rank(b.w.collectionId)||a.i-b.i).map(v=>v.w);
     const aliases={},femaleIds=new Set();
-    for(const w of ordered){const base=isOxford(w)?null:femaleBase(w,ordered);if(base){aliases[w.id]=base.id;femaleIds.add(w.id);if(!base.f||base.f==='—')base.f=w.ar;}}
+    for(const w of ordered){const base=isOxford(w)||keepCardIds.has(w.id)?null:femaleBase(w,ordered);if(base){aliases[w.id]=base.id;femaleIds.add(w.id);if(!base.f||base.f==='—')base.f=w.ar;}}
     // Remove standalone gender duplicates from lessons as well, while retaining
     // the feminine form on the masculine card. Lesson sentences stay untouched.
     for(const c of [...collections,...lessons])if(c.vocab)c.vocab=c.vocab.filter(w=>!femaleIds.has(w.id));
     const catalog=[],index=new Map(),crossCollectionDli=new Set();
     for(const w of ordered){
       if(femaleIds.has(w.id))continue;
-      // Keep the Oxford English prompts even when two prompts use the same Arabic.
+      // Keep Oxford prompts and cards with their own recordings when Arabic overlaps.
       // Index their Arabic readings so the DLI chapters can still drop duplicates.
       const readings=forms(w);
-      const matches=readings.map(ar=>isOxford(w)?[]:(index.get(key(ar))||[]).filter(v=>
+      const matches=readings.map(ar=>isOxford(w)||keepCardIds.has(w.id)?[]:(index.get(key(ar))||[]).filter(v=>
         !differentDliSenses[w.id]?.includes(v.word.id)&&compatible(ar,v.ar,w,v.word)));
       const retained=matches[0]?.find(candidate=>matches.every(
         choices=>choices.some(v=>!isDli(w)||v.word===candidate.word)
