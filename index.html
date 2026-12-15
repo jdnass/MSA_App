@@ -1810,6 +1810,62 @@ if(POSSESSIVE_VOCABULARY_BASE_IDS[savedPossessiveId])localStorage.setItem('msa-v
 window.MOSA_APPLY_ADJECTIVE_PLURALS(COLLECTIONS);
 const NORMALIZED_VOCABULARY=window.MOSA_VOCABULARY_NORMALIZATION.normalize(COLLECTIONS,MADINA_BOOK2_AUDIO_IDS);
 ALL_V.splice(0,ALL_V.length,...NORMALIZED_VOCABULARY.vocab);
+
+// Cards newly visible in Madina Book 2 and Al-Kitaab Part 2 after the DLI cleanup (852b14b).
+// Move the normalized cards so DLI deduplication, recordings and saved ratings keep their IDs.
+const SHARED_WORD_IDS=new Set([
+  'madina-book2-14','madina-book2-30','madina-book2-65','madina-book2-68','madina-book2-92',
+  'madina-book2-93','madina-book2-97','madina-book2-113','madina-book2-129','madina-book2-130',
+  'madina-book2-145','madina-book2-158','madina-book2-159','madina-book2-163','madina-book2-164',
+  'madina-book2-176','madina-book2-185','madina-book2-188','madina-book2-192','madina-book2-197',
+  'madina-book2-203','madina-book2-216','madina-book2-231','madina-book2-234','madina-book2-238',
+  'madina-book2-244','madina-book2-250','madina-book2-257','madina-book2-260','madina-book2-265',
+  'madina-book2-275','madina-book2-284','madina-book2-310','madina-book2-311','madina-book2-323',
+  'madina-book2-335','madina-book2-337','madina-book2-341','madina-book2-349','madina-book2-350',
+  'madina-book2-353','madina-book2-354','madina-book2-359','madina-book2-367','madina-book2-368',
+  'madina-book2-372','madina-book2-374','madina-book2-376','madina-book2-385','madina-book2-395',
+  'madina-book2-397','madina-book2-399','madina-book2-401','madina-book2-402','madina-book2-405',
+  'madina-book2-408','madina-book2-411','madina-book2-415','madina-book2-417','madina-book2-428',
+  'madina-book2-452','madina-book2-459','madina-book2-464','madina-book2-482','madina-book2-483',
+  'madina-book2-484','madina-book2-494','ak2-c1-1','ak2-c1-9','ak2-c1-15',
+  'ak2-c1-24','ak2-c1-25','ak2-c1-29-masdar','ak2-c2-6','ak2-c2-13',
+  'ak2-c2-13-bp','ak2-c2-16','ak2-c2-17','ak2-c2-28-masdar','ak2-c2-31',
+  'ak2-c2-35','ak2-c2-38','ak2-c2-42','ak2-c2-44','ak2-c3-2-masdar',
+  'ak2-c3-18','ak2-c3-34','ak2-c3-37','ak2-c3-38','ak2-c3-39',
+  'ak2-c3-18-adjective-bp','ak2-c4-4','ak2-c4-11','ak2-c4-23-masdar','ak2-c4-28-masdar',
+  'ak2-c5-6-bp','ak2-c5-8','ak2-c5-8-bp','ak2-c5-9','ak2-c5-14',
+  'ak2-c5-20','ak2-c5-20-bp','ak2-c5-27','ak2-c5-27-masdar','ak2-c6-6',
+  'ak2-c6-17-bp','ak2-c6-20-bp','ak2-c6-26','ak2-c6-28','ak2-c6-28-masdar',
+  'ak2-c6-39','ak2-c7-2','ak2-c7-3','ak2-c7-6-bp','ak2-c7-12',
+  'ak2-c7-14','ak2-c7-15','ak2-c7-15-bp','ak2-c7-17-bp','ak2-c7-18',
+  'ak2-c7-22','ak2-c7-22-bp','ak2-c7-25-bp','ak2-c7-29','ak2-c7-31',
+  'ak2-c7-31-bp','ak2-c7-47','ak2-c7-57','ak2-c7-58','ak2-c7-59',
+  'ak2-c7-59-bp','ak2-c7-64','ak2-c7-68-masdar','ak2-c7-70','ak2-c9-2',
+  'ak2-c9-5','ak2-c9-7','ak2-c9-7-bp','ak2-c9-9','ak2-c9-11-bp',
+  'ak2-c9-18','ak2-c9-21-masdar','ak2-c9-25','ak2-c9-28','ak2-c9-38',
+  'ak2-c9-38-bp','ak2-c9-39','ak2-c9-40','ak2-c9-40-bp','ak2-c9-42',
+  'ak2-c9-42-bp','ak2-c9-53','ak2-c9-57','ak2-c9-60','ak2-c9-62',
+  'ak2-c9-66','ak2-c9-68','ak2-c10-13','ak2-c10-13-bp','ak2-c10-18',
+  'ak2-c10-18-bp','ak2-c10-22','ak2-c10-24','ak2-c10-24-bp','ak2-c10-28',
+  'ak2-c10-29','ak2-c10-36-masdar','ak2-c10-41-masdar','ak2-c10-47','ak2-c10-53',
+  'ak2-c10-54-masdar','ak2-c10-56','ak2-c10-57','ak2-c10-60','ak2-c10-64',
+  'ak2-c10-70-bp','ak2-c10-75','ak2-c10-79','ak2-c10-79-masdar','ak2-c10-81',
+]);
+const SHARED_WORDS_COLLECTION={
+  id:'shared-words',name:'Shared Words',vocabOnly:true,totalChapters:0,chapters:{},
+  vocab:ALL_V.filter(word=>SHARED_WORD_IDS.has(word.id))
+};
+for(const collection of COLLECTIONS.filter(({id})=>id==='madina-book2'||id==='alkitaab2')){
+  if(collection.vocab)collection.vocab=collection.vocab.filter(word=>!SHARED_WORD_IDS.has(word.id));
+  for(const chapter of Object.values(collection.chapters)){
+    chapter.vocab=chapter.vocab.filter(word=>!SHARED_WORD_IDS.has(word.id));
+  }
+}
+for(const word of SHARED_WORDS_COLLECTION.vocab){
+  word.collectionId=SHARED_WORDS_COLLECTION.id;
+  word.collection=SHARED_WORDS_COLLECTION.name;
+}
+COLLECTIONS.push(SHARED_WORDS_COLLECTION);
 const normalizedSavedId=localStorage.getItem('msa-vocab-id');
 if(NORMALIZED_VOCABULARY.aliases[normalizedSavedId])localStorage.setItem('msa-vocab-id',NORMALIZED_VOCABULARY.aliases[normalizedSavedId]);
 // Retain an existing rating when its former card becomes an alias.
