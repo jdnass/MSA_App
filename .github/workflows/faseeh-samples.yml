@@ -1,0 +1,153 @@
+name: Faseeh pronunciation test
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: ElevenLabs speech model
+        type: choice
+        options:
+          - eleven_v4
+          - eleven_multilingual_v2
+        default: eleven_v4
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: faseeh-pronunciation-test
+  cancel-in-progress: false
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate 25 individual pronunciation samples
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_MODEL: ${{ inputs.model }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import html
+          import json
+          import os
+          import pathlib
+          import sys
+          import urllib.error
+          import urllib.request
+
+          voice = "pD9Ai01o95zAKpM5cvA9"
+          model = os.environ["ELEVENLABS_MODEL"]
+          if model not in ("eleven_v4", "eleven_multilingual_v2"):
+              sys.exit("Unexpected model; no API requests made.")
+          key = os.environ.get("ELEVENLABS_API_KEY", "")
+          if not key:
+              sys.exit("Missing ELEVENLABS_API_KEY repository secret.")
+
+          samples = [
+              ("أَعِدُ", "I promise"),
+              ("أَعُدُّ", "I count"),
+              ("أُعِدُّ", "I prepare"),
+              ("أَشْرَحُ", "I explain"),
+              ("أُفَسِّرُ", "I explain / interpret"),
+              ("أَقَعُ", "I fall"),
+              ("أَسْقُطُ", "I fall down"),
+              ("أَسِيرُ", "I walk / travel"),
+              ("أَصِيرُ", "I become"),
+              ("أَشَمُّ", "I smell"),
+              ("أَذُوقُ", "I taste"),
+              ("أَمَسُّ", "I touch"),
+              ("أَسْقِي", "I give water"),
+              ("أَطْوِي", "I fold"),
+              ("أُؤَلِّفُ", "I author / compose"),
+              ("قَلْب", "heart"),
+              ("كَلْب", "dog"),
+              ("قِدْر", "pot"),
+              ("رَضِيع", "infant"),
+              ("طِفْل", "child"),
+              ("حَلِيب", "milk"),
+              ("حِصَان", "horse"),
+              ("خُطُوط", "lines"),
+              ("كِلَاهُمَا", "both of them"),
+              ("زُجَاجَة حَلِيب", "a bottle of milk"),
+          ]
+          character_count = sum(len(ar) for ar, _ in samples)
+          if len(samples) != 25 or character_count > 400:
+              sys.exit("Sample safety limit exceeded; no API requests made.")
+          out = pathlib.Path("faseeh-samples")
+          out.mkdir(exist_ok=True)
+          settings = {"stability": 0.65, "similarity_boost": 0.75}
+          if model == "eleven_multilingual_v2":
+              settings["speed"] = 0.90
+
+          report = {
+              "voice_id": voice, "model": model, "voice_settings": settings,
+              "requested_characters": character_count, "samples": []
+          }
+
+          def save_report():
+              (out / "manifest.json").write_text(
+                  json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+              rows = []
+              for item in report["samples"]:
+                  rows.append(
+                      '<tr><td>' + str(item["number"]) + '</td><td lang="ar" dir="rtl" class="arabic">'
+                      + html.escape(item["arabic"]) + '</td><td>' + html.escape(item["english"])
+                      + '</td><td><audio controls preload="none" src="'
+                      + html.escape(item["file"], quote=True) + '"></audio></td></tr>')
+              page = ('<!doctype html><html lang="en"><meta charset="utf-8">'
+                      '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                      '<title>MoSA | Faseeh test</title><style>'
+                      'body{font:16px system-ui,sans-serif;color:#21322b;margin:24px auto;max-width:850px;padding:0 16px}'
+                      'h1{color:#185740}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd}'
+                      '.arabic{font-size:24px;text-align:right}audio{max-width:100%;width:250px}'
+                      '</style><h1>Faseeh pronunciation test</h1><p>Model: '
+                      + html.escape(model) + ' · ' + str(len(rows)) + ' clips</p>'
+                      '<table><thead><tr><th>#</th><th>Arabic</th><th>English</th><th>Listen</th></tr></thead><tbody>'
+                      + "".join(rows) + '</tbody></table></html>')
+              (out / "index.html").write_text(page, encoding="utf-8")
+
+          save_report()
+          for n, (ar, en) in enumerate(samples, 1):
+              payload = {"text": ar, "model_id": model, "voice_settings": settings}
+              if model == "eleven_v4":
+                  payload["language_code"] = "ar"
+              request = urllib.request.Request(
+                  "https://api.elevenlabs.io/v1/text-to-speech/" + voice +
+                  "?output_format=mp3_44100_128",
+                  data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                  headers={"xi-api-key": key, "Content-Type": "application/json",
+                           "Accept": "audio/mpeg"},
+                  method="POST")
+              try:
+                  with urllib.request.urlopen(request, timeout=45) as response:
+                      data = response.read()
+                      content_type = response.headers.get_content_type()
+                      charged = response.headers.get("character-cost")
+              except urllib.error.HTTPError as error:
+                  sys.exit(f"ElevenLabs HTTP {error.code} on sample {n}; stopped without further requests.")
+              except (urllib.error.URLError, TimeoutError) as error:
+                  sys.exit(f"Connection failed on sample {n}; stopped without further requests.")
+              if len(data) < 100 or not (data.startswith(b"ID3") or
+                      (data[0] == 0xFF and data[1] & 0xE0 == 0xE0)):
+                  sys.exit(f"Invalid MP3 response for sample {n}; stopped.")
+              filename = f"{n:02d}.mp3"
+              (out / filename).write_bytes(data)
+              report["samples"].append({"number": n, "arabic": ar, "english": en,
+                                       "file": filename, "bytes": len(data),
+                                       "character_cost_header": charged})
+              save_report()
+              print(f"Completed sample {n}/{len(samples)} ({len(data)} bytes).")
+          print(f"Created all {len(samples)} clips from {character_count} input characters.")
+          PY
+      - name: Save listening-test audio and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mosa-faseeh-samples
+          path: faseeh-samples/
+          if-no-files-found: ignore
+          retention-days: 14
