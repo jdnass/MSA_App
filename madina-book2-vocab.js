@@ -9366,8 +9366,4 @@ const MADINA_BOOK2_AUDIO_IDS=new Set([
   'madina-book2-459',
 ]);
 
-function madinaBook2AudioSource(id){
-  // The plural recording also serves the plural shown on the singular card.
-  const recordingId=id==='madina-book2-9-line-mp'?'madina-book2-9-lines':id;
-  return MADINA_BOOK2_AUDIO_IDS.has(recordingId)?`./audio/madina-book2/${recordingId}.mp3`:null;
-}
+function madinaBook2AudioSource(id){return null;}
