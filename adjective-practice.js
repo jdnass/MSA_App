@@ -2,7 +2,7 @@ const comparativeState={search:'',collection:'all',quiz:false,reveals:new Set(),
 function comparativeEntries(){
  const u=window.MOSA_VOCABULARY_NORMALIZATION;
  return window.MOSA_COMPARATIVES.flatMap(row=>{
-  const word=ALL_V.find(w=>u.key(w.ar)===u.key(row.base.ar)&&!/(?:plural|verb)/i.test(w.pos||'')&&u.compatible(w.ar,row.base.ar,w,{en:row.meaning,pos:'Adjective'}));
+  const word=ACTIVE_V.find(w=>u.key(w.ar)===u.key(row.base.ar)&&!/(?:plural|verb)/i.test(w.pos||'')&&u.compatible(w.ar,row.base.ar,w,{en:row.meaning,pos:'Adjective'}));
   return word?[{...row,source:word.collectionId,chapter:word.chapter,base:{...row.base,id:word.id}}]:[];
  });
 }
@@ -16,7 +16,7 @@ function comparativeView(){
  app.innerHTML=header('Practice','Adjectives and their comparative forms','',`<div class="header-actions"><button class="header-gear" onclick="practiceOptions()" aria-label="Study options">${gearIcon()}</button></div>`)+practiceTabs()+`
  <section class="practice-guide"><h2>Making comparisons</h2>${grammarText('<p>Many adjectives use [أَفْعَل]: [طَوِيل ← أَطْوَل] — tall → taller. Add [مِنْ] for “than”: [أَنَا أَطْوَل مِنْ أَخِي] — I am taller than my brother.</p><p>In this construction, the comparative stays the same with feminine and plural subjects: [هِيَ أَطْوَل مِنْ أَخِيهَا] — she is taller than her brother. Context can also give a superlative meaning, as in [أَكْبَر بَيْت] — the biggest house.</p><p>Some comparisons use [أَكْثَر] or [أَشَدّ] plus an accusative noun. Learn these as phrases. A comparative is separate from a broken plural: [كَبِير ← أَكْبَر] means big → bigger; [كَبِير ← كِبَار] is singular → plural.</p>')}</section>
  <div class="order"><button class="${comparativeState.quiz?'':'active'}" aria-pressed="${!comparativeState.quiz}" onclick="comparativeMode(false)">Study pairs</button><button class="${comparativeState.quiz?'active':''}" aria-pressed="${comparativeState.quiz}" onclick="comparativeMode(true)">Practice · reveal</button></div>
- <label class="practice-search">Collection<select style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit" onchange="comparativeState.collection=this.value;comparativeRefresh()"><option value="all">All collections</option>${COLLECTIONS.filter(c=>sources.has(c.id)).map(c=>`<option value="${c.id}" ${comparativeState.collection===c.id?'selected':''}>${practiceEscape(c.name)}</option>`).join('')}</select></label>
+ <label class="practice-search">Collection<select style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit" onchange="comparativeState.collection=this.value;comparativeRefresh()"><option value="all">All collections</option>${ACTIVE_COLLECTIONS.filter(c=>sources.has(c.id)).map(c=>`<option value="${c.id}" ${comparativeState.collection===c.id?'selected':''}>${practiceEscape(c.name)}</option>`).join('')}</select></label>
  <label class="practice-search">Search adjectives<input type="search" placeholder="English, Arabic, or transliteration" value="${practiceEscape(comparativeState.search)}" oninput="comparativeState.search=this.value;comparativeRefresh()"></label>
  <button class="secondary" onclick="comparativeShuffle()">Shuffle</button><div id="comparativeResults"></div>`;
  comparativeRefresh();
