@@ -25,7 +25,7 @@ jobs:
           command -v ffprobe
           python3 -m py_compile scripts/faseeh_vocabulary.py
           node --check scripts/export-faseeh-vocabulary.cjs
-      - name: Export current vocabulary, excluding DLI and MoSA Modules
+      - name: Export exactly 2,688 original vocabulary cards (source-listed plurals only)
         run: node scripts/export-faseeh-vocabulary.cjs
       - name: Generate and validate Faseeh audio with credit guard
         env:

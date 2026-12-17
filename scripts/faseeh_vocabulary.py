@@ -16,7 +16,7 @@ DEST = ROOT / "audio" / "faseeh-vocab"
 VOICE = "pD9Ai01o95zAKpM5cvA9"
 MODEL = "eleven_v4"
 SETTINGS = {"stability": 0.65, "similarity_boost": 0.75}
-CREDIT_CAP = 34000
+CREDIT_CAP = 25000
 DEADLINE = time.monotonic() + 64 * 60
 LOCK = threading.Lock()
 STOP = threading.Event()
@@ -180,7 +180,10 @@ def main():
     if not KEY:
         raise ValueError("Missing ELEVENLABS_API_KEY repository secret")
     plan = json.loads((ROOT / "faseeh-vocab-targets.json").read_text())
-    if set(plan["excluded"]) != {"dli-basic","mosa-modules"} or not 3000<=len(plan["entries"])<=6500:
+    if (plan.get("version") != 2 or set(plan["excluded"]) != {"dli-basic","mosa-modules"}
+        or plan.get("filters") != {"verbFamilies":["original"],"brokenPlurals":["source"]}
+        or plan.get("cardCount") != 2688 or len(plan["entries"]) != 2637
+        or len(plan.get("cardKeys", {})) != 2688):
         raise ValueError("Scope validation failed")
     DEST.mkdir(parents=True,exist_ok=True)
     previous = {}
