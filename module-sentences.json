@@ -211,8 +211,8 @@
   },
   {
     "id": "mosa-m4-s1-s2",
-    "en": "My name is James.",
-    "ar": "اِسْمِي جِيمْس."
+    "en": "My name is Adam.",
+    "ar": "اِسْمِي آدَم."
   },
   {
     "id": "mosa-m4-s1-s3",
@@ -251,8 +251,8 @@
   },
   {
     "id": "mosa-m4-s3-s2",
-    "en": "My birthday is June 16, 1998.",
-    "ar": "تَارِيخُ مِيلَادِي هُوَ السَّادِسَ عَشَرَ مِنْ حَزِيرَانَ عَامَ ١٩٩٨."
+    "en": "My birthday is October 12, 2001.",
+    "ar": "تَارِيخُ مِيلَادِي هُوَ الثَّانِيَ عَشَرَ مِنْ تِشْرِينَ الأَوَّلِ عَامَ ٢٠٠١."
   },
   {
     "id": "mosa-m4-s3-s3",
@@ -261,8 +261,8 @@
   },
   {
     "id": "mosa-m4-s3-s4",
-    "en": "I am 28 years old.",
-    "ar": "عُمْرِي ثَمَانٍ وَعِشْرُونَ سَنَةً."
+    "en": "I am 25 years old.",
+    "ar": "عُمْرِي خَمْسٌ وَعِشْرُونَ سَنَةً."
   },
   {
     "id": "mosa-m4-s4-s1",
@@ -271,8 +271,8 @@
   },
   {
     "id": "mosa-m4-s4-s2",
-    "en": "I am American.",
-    "ar": "أَنَا أَمْرِيكِيّ."
+    "en": "I am Canadian.",
+    "ar": "أَنَا كَنَدِيّ."
   },
   {
     "id": "mosa-m4-s4-s3",
@@ -281,8 +281,8 @@
   },
   {
     "id": "mosa-m4-s4-s4",
-    "en": "I am white.",
-    "ar": "أَنَا أَبْيَضُ."
+    "en": "I am Asian.",
+    "ar": "أَنَا آسِيَوِيّ."
   },
   {
     "id": "mosa-m4-s4-s5",
@@ -291,8 +291,8 @@
   },
   {
     "id": "mosa-m4-s4-s6",
-    "en": "I am of Palestinian descent.",
-    "ar": "أَنَا مِنْ أَصْلٍ فِلَسْطِينِيٍّ."
+    "en": "I am of Italian descent.",
+    "ar": "أَنَا مِنْ أَصْلٍ إِيطَالِيٍّ."
   },
   {
     "id": "mosa-m4-s5-s1",
@@ -301,8 +301,8 @@
   },
   {
     "id": "mosa-m4-s5-s2",
-    "en": "I was born in the state of Hawaii.",
-    "ar": "وُلِدْتُ فِي وِلَايَةِ هَاوَاي."
+    "en": "I was born in the state of Oregon.",
+    "ar": "وُلِدْتُ فِي وِلَايَةِ أُورِيغُون."
   },
   {
     "id": "mosa-m4-s5-s3",
@@ -311,8 +311,8 @@
   },
   {
     "id": "mosa-m4-s5-s4",
-    "en": "I live in the city of Miami.",
-    "ar": "أَسْكُنُ فِي مَدِينَةِ مِيَامِي."
+    "en": "I live in the city of Boston.",
+    "ar": "أَسْكُنُ فِي مَدِينَةِ بُوسْطُن."
   },
   {
     "id": "mosa-m4-s5-s5",
@@ -321,8 +321,8 @@
   },
   {
     "id": "mosa-m4-s5-s6",
-    "en": "My hometown is Kansas City, Missouri.",
-    "ar": "المَدِينَةُ الَّتِي نَشَأْتُ فِيهَا هِيَ كَانْسَاس سِيتِي فِي وِلَايَةِ مِيزُورِي."
+    "en": "My hometown is Denver, Colorado.",
+    "ar": "المَدِينَةُ الَّتِي نَشَأْتُ فِيهَا هِيَ دِنْفَر فِي وِلَايَةِ كُولُورَادُو."
   },
   {
     "id": "mosa-m4-s5-s7",
@@ -341,8 +341,8 @@
   },
   {
     "id": "mosa-m4-s6-s2",
-    "en": "My phone number is (123) 456-7890.",
-    "ar": "رَقْمُ هَاتِفِي هُوَ ‎(123) 456-7890."
+    "en": "My phone number is (202) 555-0142.",
+    "ar": "رَقْمُ هَاتِفِي هُوَ ‎(202) 555-0142."
   },
   {
     "id": "mosa-m4-s6-s3",
@@ -351,8 +351,8 @@
   },
   {
     "id": "mosa-m4-s6-s4",
-    "en": "My email address is name@email.com.",
-    "ar": "عُنْوَانُ بَرِيدِي الإِلِكْتُرُونِيِّ هُوَ ‎name@email.com."
+    "en": "My email address is learner@example.com.",
+    "ar": "عُنْوَانُ بَرِيدِي الإِلِكْتُرُونِيِّ هُوَ ‎learner@example.com."
   },
   {
     "id": "mosa-m4-s7-s1",
@@ -361,8 +361,8 @@
   },
   {
     "id": "mosa-m4-s7-s2",
-    "en": "My address is 123 Main Street, Miami, FL 33333.",
-    "ar": "عُنْوَانِي هُوَ ١٢٣ شَارِع مَيْن، مِيَامِي، فُلُورِيدَا، ٣٣٣٣٣."
+    "en": "My address is 123 Example Street, Boston, MA 02108.",
+    "ar": "عُنْوَانِي هُوَ ١٢٣ شَارِع إِغْزَامْبُل، بُوسْطُن، مَاسَاتْشُوسِتْس، ٠٢١٠٨."
   },
   {
     "id": "mosa-m4-s7-s3",
@@ -371,8 +371,8 @@
   },
   {
     "id": "mosa-m4-s7-s4",
-    "en": "33333.",
-    "ar": "٣٣٣٣٣."
+    "en": "02108.",
+    "ar": "٠٢١٠٨."
   },
   {
     "id": "mosa-m4-s7-s5",
@@ -396,18 +396,18 @@
   },
   {
     "id": "mosa-m5-s1-s3",
-    "en": "My dad’s name is Paul.",
-    "ar": "اِسْمُ أَبِي بُول."
+    "en": "My dad’s name is Omar.",
+    "ar": "اِسْمُ أَبِي عُمَر."
   },
   {
     "id": "mosa-m5-s1-s4",
-    "en": "My mom’s name is Karen.",
-    "ar": "اِسْمُ أُمِّي كَارِن."
+    "en": "My mom’s name is Layla.",
+    "ar": "اِسْمُ أُمِّي لَيْلَى."
   },
   {
     "id": "mosa-m5-s1-s5",
-    "en": "My brother’s name is Andrew.",
-    "ar": "اِسْمُ أَخِي أَنْدْرُو."
+    "en": "My brother’s name is Daniel.",
+    "ar": "اِسْمُ أَخِي دَانْيَال."
   },
   {
     "id": "mosa-m5-s1-s6",
@@ -416,8 +416,8 @@
   },
   {
     "id": "mosa-m5-s1-s7",
-    "en": "Our dog’s name is Banana.",
-    "ar": "اِسْمُ كَلْبِنَا بَنَانَا."
+    "en": "Our dog’s name is Lulu.",
+    "ar": "اِسْمُ كَلْبِنَا لُولُو."
   },
   {
     "id": "mosa-m5-s2-s1",
@@ -481,33 +481,33 @@
   },
   {
     "id": "mosa-m5-s5-s1",
-    "en": "For example, I have a paternal uncle named Joe.",
-    "ar": "مَثَلًا، لِي عَمٌّ اِسْمُهُ جُو."
+    "en": "For example, I have a paternal uncle named Mark.",
+    "ar": "مَثَلًا، لِي عَمٌّ اِسْمُهُ مَارْك."
   },
   {
     "id": "mosa-m5-s5-s2",
-    "en": "Joe’s wife is Colleen.",
-    "ar": "زَوْجَةُ جُو هِيَ كُولِين."
+    "en": "Mark’s wife is Nora.",
+    "ar": "زَوْجَةُ مَارْك هِيَ نُورَا."
   },
   {
     "id": "mosa-m5-s5-s3",
-    "en": "Joe’s son is Sam.",
-    "ar": "اِبْنُ جُو هُوَ سَام."
+    "en": "Mark’s son is Ben.",
+    "ar": "اِبْنُ مَارْك هُوَ بِن."
   },
   {
     "id": "mosa-m5-s5-s4",
-    "en": "Joe’s daughters are Kate and Caroline.",
-    "ar": "اِبْنَتَا جُو هُمَا كَيْت وَكَارُولَايْن."
+    "en": "Mark’s daughters are Maya and Dina.",
+    "ar": "اِبْنَتَا مَارْك هُمَا مَايَا وَدِينَا."
   },
   {
     "id": "mosa-m5-s5-s5",
-    "en": "I have a maternal aunt named Kelly.",
-    "ar": "لِي خَالَةٌ اِسْمُهَا كِيلِي."
+    "en": "I have a maternal aunt named Helen.",
+    "ar": "لِي خَالَةٌ اِسْمُهَا هِيلِن."
   },
   {
     "id": "mosa-m5-s5-s6",
-    "en": "Her daughter is Erica.",
-    "ar": "اِبْنَتُهَا هِيَ إِيرِيكَا."
+    "en": "Her daughter is Lina.",
+    "ar": "اِبْنَتُهَا هِيَ لِينَا."
   },
   {
     "id": "mosa-m5-s6-s1",
@@ -521,23 +521,23 @@
   },
   {
     "id": "mosa-m5-s6-s3",
-    "en": "My fiancée’s name is Melanie.",
-    "ar": "اِسْمُ خَطِيبَتِي مِيلَانِي."
+    "en": "My fiancée’s name is Mariam.",
+    "ar": "اِسْمُ خَطِيبَتِي مَرْيَم."
   },
   {
     "id": "mosa-m5-s6-s4",
-    "en": "Her last name is Cabrera.",
-    "ar": "اِسْمُ عَائِلَتِهَا كَابْرِيرَا."
+    "en": "Her last name is Martin.",
+    "ar": "اِسْمُ عَائِلَتِهَا مَارْتِن."
   },
   {
     "id": "mosa-m5-s6-s5",
-    "en": "I proposed last March.",
-    "ar": "خَطَبْتُهَا فِي آذَارَ الْمَاضِي."
+    "en": "I proposed last April.",
+    "ar": "خَطَبْتُهَا فِي نَيْسَانَ الْمَاضِي."
   },
   {
     "id": "mosa-m5-s6-s6",
-    "en": "I will get married to her in November.",
-    "ar": "سَأَتَزَوَّجُهَا فِي تِشْرِينَ الثَّانِي."
+    "en": "I will get married to her in September.",
+    "ar": "سَأَتَزَوَّجُهَا فِي أَيْلُولَ."
   },
   {
     "id": "mosa-m5-s6-s7",
@@ -561,38 +561,38 @@
   },
   {
     "id": "mosa-m5-s7-s2",
-    "en": "Melanie has a sister named Stephanie.",
-    "ar": "لِمِيلَانِي أُخْتٌ اِسْمُهَا سْتِيفَانِي."
+    "en": "Mariam has a sister named Salma.",
+    "ar": "لِمَرْيَم أُخْتٌ اِسْمُهَا سَلْمَى."
   },
   {
     "id": "mosa-m5-s7-s3",
-    "en": "She is married to her husband, Noah.",
-    "ar": "هِيَ مُتَزَوِّجَةٌ مِنْ زَوْجِهَا نُوح."
+    "en": "She is married to her husband, David.",
+    "ar": "هِيَ مُتَزَوِّجَةٌ مِنْ زَوْجِهَا دَاوُود."
   },
   {
     "id": "mosa-m5-s7-s4",
-    "en": "I have a nephew, Ethan.",
-    "ar": "لِي اِبْنُ أُخْتِ زَوْجَتِي الْمُسْتَقْبَلِيَّةِ، وَاسْمُهُ إِيثَان."
+    "en": "I have a nephew, Nabil.",
+    "ar": "لِي اِبْنُ أُخْتِ زَوْجَتِي الْمُسْتَقْبَلِيَّةِ، وَاسْمُهُ نَبِيل."
   },
   {
     "id": "mosa-m5-s7-s5",
-    "en": "Ethan is the son of my sister-in-law and brother-in-law.",
-    "ar": "إِيثَان هُوَ اِبْنُ أُخْتِ خَطِيبَتِي وَزَوْجِهَا."
+    "en": "Nabil is the son of my sister-in-law and brother-in-law.",
+    "ar": "نَبِيل هُوَ اِبْنُ أُخْتِ خَطِيبَتِي وَزَوْجِهَا."
   },
   {
     "id": "mosa-m5-s7-s6",
-    "en": "My father-in-law was a mailman.",
-    "ar": "كَانَ حَمَايَ سَاعِيَ بَرِيدٍ."
+    "en": "My father-in-law was a driver.",
+    "ar": "كَانَ حَمَايَ سَائِقًا."
   },
   {
     "id": "mosa-m5-s7-s7",
-    "en": "My mother-in-law was a teacher.",
-    "ar": "كَانَتْ حَمَاتِي مُعَلِّمَةً."
+    "en": "My mother-in-law was a nurse.",
+    "ar": "كَانَتْ حَمَاتِي مُمَرِّضَةً."
   },
   {
     "id": "mosa-m5-s7-s8",
-    "en": "Melanie’s family lives in Miami.",
-    "ar": "تَعِيشُ عَائِلَةُ مِيلَانِي فِي مِيَامِي."
+    "en": "Mariam’s family lives in Boston.",
+    "ar": "تَعِيشُ عَائِلَةُ مَرْيَم فِي بُوسْطُن."
   },
   {
     "id": "mosa-m6-s1-s1",
@@ -621,8 +621,8 @@
   },
   {
     "id": "mosa-m6-s2-s3",
-    "en": "This is my friend Shawn.",
-    "ar": "هَذَا صَدِيقِي شُون."
+    "en": "This is my friend Robin.",
+    "ar": "هَذَا صَدِيقِي رُوبِن."
   },
   {
     "id": "mosa-m6-s2-s4",
@@ -631,13 +631,13 @@
   },
   {
     "id": "mosa-m6-s3-s1",
-    "en": "They are acquaintances with Ali.",
-    "ar": "هُمَا مِنْ مَعَارِفِ عَلِيٍّ."
+    "en": "They are acquaintances with Sami.",
+    "ar": "هُمَا مِنْ مَعَارِفِ سَامِي."
   },
   {
     "id": "mosa-m6-s3-s2",
-    "en": "Do you know Vijay?",
-    "ar": "هَلْ تَعْرِفُ فِيجَاي؟"
+    "en": "Do you know Ravi?",
+    "ar": "هَلْ تَعْرِفُ رَافِي؟"
   },
   {
     "id": "mosa-m6-s3-s3",
@@ -666,8 +666,8 @@
   },
   {
     "id": "mosa-m6-s4-s2",
-    "en": "That is my best friend Eric.",
-    "ar": "ذَلِكَ أَفْضَلُ أَصْدِقَائِي، إِرِيك."
+    "en": "That is my best friend Alex.",
+    "ar": "ذَلِكَ أَفْضَلُ أَصْدِقَائِي، أَلِكْس."
   },
   {
     "id": "mosa-m6-s4-s3",
@@ -716,8 +716,8 @@
   },
   {
     "id": "mosa-m6-s6-s2",
-    "en": "Mohammed has visited me before.",
-    "ar": "زَارَنِي مُحَمَّدٌ مِنْ قَبْلُ."
+    "en": "Khalid has visited me before.",
+    "ar": "زَارَنِي خَالِدٌ مِنْ قَبْلُ."
   },
   {
     "id": "mosa-m6-s6-s3",
@@ -746,13 +746,13 @@
   },
   {
     "id": "mosa-m6-s7-s2",
-    "en": "That is our friend Ana.",
-    "ar": "تِلْكَ صَدِيقَتُنَا آنَا."
+    "en": "That is our friend Rana.",
+    "ar": "تِلْكَ صَدِيقَتُنَا رَنَا."
   },
   {
     "id": "mosa-m6-s7-s3",
-    "en": "Ana was our neighbor.",
-    "ar": "كَانَتْ آنَا جَارَتَنَا."
+    "en": "Rana was our neighbor.",
+    "ar": "كَانَتْ رَنَا جَارَتَنَا."
   },
   {
     "id": "mosa-m6-s7-s4",
@@ -761,8 +761,8 @@
   },
   {
     "id": "mosa-m10-s1-s1",
-    "en": "I graduated from the University of Michigan six years ago.",
-    "ar": "تَخَرَّجْتُ مِنْ جَامِعَةِ مِيشِيغَانَ مُنْذُ سِتِّ سَنَوَاتٍ."
+    "en": "I graduated from the University of Oregon three years ago.",
+    "ar": "تَخَرَّجْتُ مِنْ جَامِعَةِ أُورِيغُون مُنْذُ ثَلَاثِ سَنَوَاتٍ."
   },
   {
     "id": "mosa-m10-s1-s2",
@@ -791,8 +791,8 @@
   },
   {
     "id": "mosa-m10-s2-s1",
-    "en": "My brother, Andrew, was a student there, also.",
-    "ar": "كَانَ أَخِي أَنْدْرُو طَالِبًا هُنَاكَ أَيْضًا."
+    "en": "My brother, Daniel, was a student there, also.",
+    "ar": "كَانَ أَخِي دَانْيَال طَالِبًا هُنَاكَ أَيْضًا."
   },
   {
     "id": "mosa-m10-s2-s2",
@@ -816,8 +816,8 @@
   },
   {
     "id": "mosa-m10-s3-s1",
-    "en": "My roommate, Eytan, studied engineering at the same college.",
-    "ar": "دَرَسَ رَفِيقِي فِي السَّكَنِ، إِيتَان، الْهَنْدَسَةَ فِي نَفْسِ الْكُلِّيَّةِ."
+    "en": "My roommate, Leo, studied engineering at the same college.",
+    "ar": "دَرَسَ رَفِيقِي فِي السَّكَنِ، لِيُو، الْهَنْدَسَةَ فِي نَفْسِ الْكُلِّيَّةِ."
   },
   {
     "id": "mosa-m10-s3-s2",
@@ -836,13 +836,13 @@
   },
   {
     "id": "mosa-m10-s3-s5",
-    "en": "His professor taught at the University of Michigan also.",
-    "ar": "دَرَّسَ أُسْتَاذُهُ فِي جَامِعَةِ مِيشِيغَانَ أَيْضًا."
+    "en": "His professor taught at the University of Oregon also.",
+    "ar": "دَرَّسَ أُسْتَاذُهُ فِي جَامِعَةِ أُورِيغُون أَيْضًا."
   },
   {
     "id": "mosa-m10-s4-s1",
-    "en": "My fiancée, Melanie, studied medicine.",
-    "ar": "دَرَسَتْ خَطِيبَتِي، مِيلَانِي، الطِّبَّ."
+    "en": "My fiancée, Mariam, studied medicine.",
+    "ar": "دَرَسَتْ خَطِيبَتِي، مَرْيَم، الطِّبَّ."
   },
   {
     "id": "mosa-m10-s4-s2",
@@ -856,8 +856,8 @@
   },
   {
     "id": "mosa-m10-s4-s4",
-    "en": "Melanie received a scholarship from the hospital.",
-    "ar": "حَصَلَتْ مِيلَانِي عَلَى مِنْحَةٍ مِنَ الْمُسْتَشْفَى."
+    "en": "Mariam received a scholarship from the hospital.",
+    "ar": "حَصَلَتْ مَرْيَم عَلَى مِنْحَةٍ مِنَ الْمُسْتَشْفَى."
   },
   {
     "id": "mosa-m10-s4-s5",
@@ -881,8 +881,8 @@
   },
   {
     "id": "mosa-m10-s5-s1",
-    "en": "My friend, Nicole, studied psychology.",
-    "ar": "دَرَسَتْ صَدِيقَتِي، نِيكُول، عِلْمَ النَّفْسِ."
+    "en": "My friend, Julia, studied psychology.",
+    "ar": "دَرَسَتْ صَدِيقَتِي، جُولِيَا، عِلْمَ النَّفْسِ."
   },
   {
     "id": "mosa-m10-s5-s2",
@@ -1096,8 +1096,8 @@
   },
   {
     "id": "mosa-m35-s1-s2",
-    "en": "Our company has 9 employees.",
-    "ar": "فِي شَرِكَتِنَا تِسْعَة مُوَظَّفِينَ."
+    "en": "Our company has fourteen employees.",
+    "ar": "فِي شَرِكَتِنَا أَرْبَعَةَ عَشَرَ مُوَظَّفًا."
   },
   {
     "id": "mosa-m35-s1-s3",
@@ -1106,8 +1106,8 @@
   },
   {
     "id": "mosa-m35-s1-s4",
-    "en": "In the past, we invested in regional banks.",
-    "ar": "فِي المَاضِي، اِسْتَثْمَرْنَا فِي بُنُوك إِقْلِيمِيَّة."
+    "en": "In the past, we invested in insurance companies.",
+    "ar": "فِي الْمَاضِي، اِسْتَثْمَرْنَا فِي شَرِكَاتِ التَّأْمِينِ."
   },
   {
     "id": "mosa-m35-s1-s5",
@@ -1136,8 +1136,8 @@
   },
   {
     "id": "mosa-m35-s2-s4",
-    "en": "I have one colleague in the same position.",
-    "ar": "لَدَيَّ زَمِيل وَاحِد فِي نَفْس المَنْصِب."
+    "en": "I have three colleagues in the same position.",
+    "ar": "لَدَيَّ ثَلَاثَةُ زُمَلَاءَ فِي نَفْسِ الْمَنْصِبِ."
   },
   {
     "id": "mosa-m35-s2-s5",
@@ -1196,8 +1196,8 @@
   },
   {
     "id": "mosa-m35-s5-s1",
-    "en": "If I were foreign like Sean, I would leave the company.",
-    "ar": "لَوْ كُنْتُ أَجْنَبِيًّا مِثْلَ شُون، لَتَرَكْتُ الشَّرِكَة."
+    "en": "If I were foreign like Robin, I would leave the company.",
+    "ar": "لَوْ كُنْتُ أَجْنَبِيًّا مِثْلَ رُوبِن، لَتَرَكْتُ الشَّرِكَة."
   },
   {
     "id": "mosa-m35-s5-s2",
@@ -1206,7 +1206,7 @@
   },
   {
     "id": "mosa-m10-s1-s7",
-    "en": "The University of Michigan is a public university.",
-    "ar": "جَامِعَةُ مِيشِيغَانَ جَامِعَةٌ حُكُومِيَّةٌ."
+    "en": "The University of Oregon is a public university.",
+    "ar": "جَامِعَةُ أُورِيغُون جَامِعَةٌ حُكُومِيَّةٌ."
   }
 ]
